@@ -23,31 +23,54 @@ const SymptomChecker = () => {
     setStep(3);
   };
 
+  // const handleSubmit = async () => {
+  //   if (symptoms.length === 0) return;
+  //   setLoading(true);
+
+  //   try {
+  //     // Replace with your backend endpoint
+  //     const response = await axios.post("http://localhost:8000/api/symptoms", {
+  //       symptoms,
+  //     });
+
+  //     if (response.data.success) {
+  //       // Assuming backend returns predicted_disease in response
+  //       setPredictedDisease(
+  //         response.data.predicted_disease || "Prediction complete"
+  //       );
+  //     } else {
+  //       setPredictedDisease("Unable to predict disease");
+  //     }
+  //   } catch (error) {
+  //     console.error("Error submitting symptoms:", error);
+  //     setPredictedDisease("Unable to predict disease");
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
   const handleSubmit = async () => {
-    if (symptoms.length === 0) return;
-    setLoading(true);
+  if (symptoms.length === 0) return;
+  setLoading(true);
 
-    try {
-      // Replace with your backend endpoint
-      const response = await axios.post("http://localhost:8000/api/symptoms", {
-        symptoms,
-      });
+  try {
+    // Send symptoms to analyze endpoint
+    const response = await axios.post("http://localhost:8000/api/analyze", {
+      symptoms,
+    });
 
-      if (response.data.success) {
-        // Assuming backend returns predicted_disease in response
-        setPredictedDisease(
-          response.data.predicted_disease || "Prediction complete"
-        );
-      } else {
-        setPredictedDisease("Unable to predict disease");
-      }
-    } catch (error) {
-      console.error("Error submitting symptoms:", error);
+    if (response.data.success) {
+      setPredictedDisease(response.data.predicted_disease);
+    } else {
       setPredictedDisease("Unable to predict disease");
-    } finally {
-      setLoading(false);
     }
-  };
+  } catch (error) {
+    console.error("Error submitting symptoms:", error);
+    setPredictedDisease("Unable to predict disease");
+  } finally {
+    setLoading(false);
+  }
+};
+
 
   const handleBack = () => {
     if (step > 1) setStep(step - 1);
