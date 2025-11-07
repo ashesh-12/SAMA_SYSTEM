@@ -1,0 +1,17 @@
+# Ignore large ML models
+python-backend/models/
+*.pkl
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# Node & React
+node_modules/
+build/
+dist/
+
+# Env files
+.env
+.env.local

@@ -1,0 +1,20 @@
+{
+  "name": "final_sama",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:frontend --prefix frontend\" \"npm run dev:backend --prefix backend\" \"npm run dev:python-backend\"",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "dev:python-backend": "cd python-backend && python app.py"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.10",
+    "react-icons": "^5.5.0"
+  }
+}
